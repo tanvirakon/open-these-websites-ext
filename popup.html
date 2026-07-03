@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open These Websites</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="header">
+        <h1>Websites</h1>
+      </header>
+
+      <ul id="siteList" class="site-list" aria-label="Saved websites"></ul>
+
+      <form id="addSiteForm" class="add-form" autocomplete="off">
+        <label for="siteInput">Add website</label>
+        <div class="input-row">
+          <input id="siteInput" name="site" type="text" placeholder="example.com">
+          <button type="submit">Add</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <button id="openAllButton" class="open-all" type="button">Open all</button>
+    </main>
+
+    <template id="siteItemTemplate">
+      <li class="site-item">
+        <span class="site-host" tabindex="0"></span>
+        <button class="remove-site" type="button" aria-label="Remove website" title="Remove website">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm1 7v8h2v-8h-2Zm4 0v8h2v-8h-2ZM7 8h10l-1 13H8L7 8Z"></path>
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

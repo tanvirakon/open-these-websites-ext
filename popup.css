@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg: #f7f9fb;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #667085;
+  --line: #d7dee8;
+  --primary: #0f6cbd;
+  --primary-hover: #115ea3;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.popup-shell {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.site-list {
+  display: grid;
+  gap: 8px;
+  max-height: 214px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  scrollbar-color: #9aa7b8 transparent;
+  scrollbar-width: thin;
+}
+
+.site-list::-webkit-scrollbar,
+.site-host::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.site-list::-webkit-scrollbar-track,
+.site-host::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.site-list::-webkit-scrollbar-thumb,
+.site-host::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #9aa7b8;
+}
+
+.site-list::-webkit-scrollbar-thumb:hover,
+.site-host::-webkit-scrollbar-thumb:hover {
+  background: #758397;
+}
+
+.site-item {
+  position: relative;
+  min-height: 42px;
+  padding: 9px 42px 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.site-host {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  scrollbar-color: #9aa7b8 transparent;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+
+.site-host:focus {
+  outline: 2px solid rgba(15, 108, 189, 0.35);
+  outline-offset: 3px;
+}
+
+.remove-site {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: -8px 0 12px rgba(255, 255, 255, 0.9);
+  color: var(--danger);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.remove-site:hover {
+  background: #fff1f0;
+}
+
+.remove-site svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.add-form {
+  display: grid;
+  gap: 7px;
+}
+
+.add-form label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.input-row input {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+}
+
+.input-row input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.16);
+}
+
+.input-row button,
+.open-all {
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.input-row button {
+  height: 38px;
+  padding: 0 14px;
+}
+
+.open-all {
+  width: 100%;
+  min-height: 42px;
+  font-size: 15px;
+}
+
+.input-row button:hover,
+.open-all:hover {
+  background: var(--primary-hover);
+}
+
+.input-row button:disabled,
+.open-all:disabled {
+  background: #aeb8c5;
+  cursor: not-allowed;
+}
+
+.message {
+  min-height: 16px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
